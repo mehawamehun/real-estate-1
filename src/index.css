@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg-primary text-ink-primary font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+
+  /* Tabular figures for prices / stats */
+  .nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: #8B6B3D;
+    color: #FAF9F6;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply px-5 sm:px-8 lg:px-10;
+  }
+
+  .shell {
+    @apply mx-auto w-full max-w-content container-px;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-eyebrow text-accent;
+  }
+
+  /* Link underline slide for nav */
+  .nav-link {
+    @apply relative text-sm font-medium transition-colors duration-200;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1.5 left-0 h-px w-0 bg-current transition-all duration-300 ease-premium;
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    @apply w-full;
+  }
+}
+
+/* Leaflet: keep map controls on-brand and above nothing weird */
+.leaflet-container {
+  font-family: 'Inter', sans-serif;
+  background: #EDEAE0;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 10px 40px -12px rgba(28, 27, 25, 0.28);
+}
+.leaflet-popup-content {
+  margin: 14px 16px;
+}
+.leaflet-bar a {
+  color: #2E3B2F;
+}
+
+/* Custom teardrop marker */
+.pin {
+  filter: drop-shadow(0 4px 6px rgba(28, 27, 25, 0.35));
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
